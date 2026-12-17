@@ -2,3 +2,6 @@
 .env*
 **/jobstudents.sql
 **/application-local.properties
+
+# Office lock files
+~$*
