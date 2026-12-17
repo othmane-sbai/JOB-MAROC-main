@@ -34,8 +34,8 @@ def insert_job_offers_into_db(json_filepath):
         # REMPLISSEZ CES INFORMATIONS AVEC VOS PROPRES IDENTIFIANTS MySQL
         conn = mysql.connector.connect(
             host="localhost", # Généralement 'localhost' pour XAMPP
-            user="root",      # Généralement 'root' pour XAMPP par défaut
-            password="",      # Généralement vide pour 'root' sur XAMPP par défaut
+            user=os.environ["DB_USER"],
+            password=os.environ["DB_PASSWORD"],
             database="jobstudents" # REMPLACEZ PAR LE NOM DE VOTRE BASE DE DONNÉES
         )
         cursor = conn.cursor()
@@ -117,8 +117,8 @@ if __name__ == '__main__':
     try:
         conn_check = mysql.connector.connect(
             host="localhost", # Généralement 'localhost' pour XAMPP
-            user="root",      # Généralement 'root' pour XAMPP par défaut
-            password="",      # Généralement vide pour 'root' sur XAMPP par défaut
+            user=os.environ["DB_USER"],
+            password=os.environ["DB_PASSWORD"],
             database="jobstudents" # REMPLACEZ PAR LE NOM DE VOTRE BASE DE DONNÉES
         )
         cursor_check = conn_check.cursor()

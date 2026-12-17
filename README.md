@@ -1,85 +1,43 @@
-JOB-MAROC
+# Job Maroc Recruitment Platform
 
-Empowering Careers, Connecting Talent with Opportunity
+How can candidates track applications while managers review offers and administrators monitor recruitment activity?
 
-This project is a comprehensive platform for managing jobs, matching candidates, and analyzing employment data in the Moroccan job market. It combines a secure backend with a dynamic React frontend to create a seamless workflow for recruiters, job seekers, and administrators.
-Technologies Used
+**Stack** · Java 21, Spring Boot, Spring Security, JWT, JPA, MySQL, React 19, Vite, Axios, Tailwind CSS, Python
 
-The project is built with a variety of tools and technologies, including:
+## Architecture
 
-    Frontend: React, Vite, ESLint, Axios, React Hook Form
+```mermaid
+flowchart TD
+React[Role-specific React views] --> Client[Axios] --> Security[Spring Security and JWT] --> REST[REST controllers] --> JPA[JPA repositories] --> DB[MySQL]
+HTML[Job listing HTML] --> Parser[Python parsing and normalization] --> JSON[JSON import utility] --> DB
+```
 
-    Backend: Java Spring Boot
+`JOB MAROC/frontend` contains talent, manager and admin views. `TalentApplications.jsx` retrieves application history. `ManagerOffers.jsx` updates status through `PUT /applications/status/{applicationId}`. `OffersByRegionChart.jsx` reads `GET /statistics/offers-by-region`. The backend also contains sign-in, Google authentication, application creation and offer management code. Separate Python utilities parse listings with Beautiful Soup and normalize study levels.
 
-    Other: JSON, Markdown, npm, Maven, XML, Python
+## Evidence and results
 
-Why JOB-MAROC?
+Four active statistics mappings in `StatiscticsController.java` cover sectors, modality, study level and region. The monthly mapping is commented out. `backend/pom.xml` specifies Spring Boot 3.2.10. `frontend/package.json` defines Vite scripts. These are source-level checks. No end-to-end test results or usage metrics were found.
 
-The platform is designed to be:
+## Local setup
 
-    Modular Architecture: Easily extend and customize components for diverse workflows.
+Use JDK 21, Maven or the wrapper, MySQL, Node.js and npm. From `JOB MAROC`, create an empty development database. Supply a private Spring configuration with datasource URL, username and password, `spring.app.jwtSecret`, `spring.app.jwtExpirationMs`, `google.client.id` and mail settings. Review entity mappings and seed roles with fictional users. The included SQL snapshots cover only part of the model. Avoid importing their records. Configure `VITE_BACKEND_URL` in `frontend/.env.local` to point to the local API.
 
-    Secure Authentication: Features JWT-based security with role management and notifications.
+```powershell
+cd backend
+.\mvnw.cmd spring-boot:run
+```
 
-    Data-Driven Insights: Uses automated scraping and cleaning pipelines for real-time labor market analysis.
+In another terminal from `JOB MAROC` run the following.
 
-    API-Centric Design: Ensures seamless data flow between backend and frontend.
+```powershell
+cd frontend
+npm ci
+npm run build
+npm run dev
+```
 
-    User-Centric UI: Provides role-based dashboards and interactive components for efficient user management.
+Use test accounts to submit an application, change its status as a manager and reload the candidate history. The Python utilities are optional and use `requests`, `beautifulsoup4` and `mysql-connector-python`. Test on approved offline fixtures.
 
-    Developer-Friendly: A well-structured codebase supports rapid development and integration.
+## Limitations and next steps
 
-Getting Started
-Prerequisites
-
-You need the following installed on your system:
-
-    Programming Language: Java
-
-    Package Managers: Npm, Maven
-
-Installation
-
-Follow these steps to set up the project:
-
-    Clone the repository:
-
-    git clone https://github.com/Oussama098/JOB-MAROC
-
-    Navigate to the project directory:
-
-    cd JOB-MAROC
-
-    Install the dependencies:
-
-        Using npm:
-
-        npm install
-
-        Using Maven:
-
-        mvn install
-
-Usage
-
-To run the project:
-
-    Using npm:
-
-    npm start
-
-    Using Maven:
-
-    mvn exec:java
-
-Testing
-
-To run the test suite:
-
-    Using npm:
-
-    npm test
-
-    Using Maven:
-
-    mvn test
+The manager ID route now uses `/manager/id/{userId}` to distinguish it from email lookup. The upload paths require authentication through the default Spring Security rule. Add file validation, ownership checks, migration scripts and integration tests. Set `DB_USER` and `DB_PASSWORD` separately for the optional Python importer.

@@ -205,7 +205,7 @@ public class managerController {
         }
     }
 
-    @GetMapping("/{userId}")
+    @GetMapping("/id/{userId}")
     public ResponseEntity<?> getManagerByUserId(@PathVariable int userId) {
         LOGGER.info("Fetching manager associated with user ID: {"+userId+"}");
         try {

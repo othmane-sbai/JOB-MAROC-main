@@ -119,8 +119,6 @@ public class SecurityConfig {
                             .requestMatchers("/signin"   , "/google-signin" , "/manager/addNew" , "/talent/add").permitAll()
                         // Permit access to Swagger UI / API docs if you add them
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
-                        .requestMatchers("/api/upload/image").permitAll()
-                        .requestMatchers("/api/upload/cv").permitAll()
                         .anyRequest().authenticated()
                 )
                 // Configure the authentication provider

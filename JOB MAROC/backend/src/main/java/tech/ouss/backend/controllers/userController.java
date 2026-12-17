@@ -326,7 +326,7 @@ public class userController {
             // Check if the principal is your userEntity (which implements UserDetails)
             if (principal instanceof userEntity) {
                 userEntity authenticatedUser = (userEntity) principal;
-                System.out.println(authenticatedUser);
+
                 return ResponseEntity.ok(authenticatedUser);
             } else {
                 // This case should ideally not happen in an authenticated context with your setup

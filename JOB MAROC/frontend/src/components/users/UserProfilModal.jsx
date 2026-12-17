@@ -30,7 +30,7 @@ const UserProfileModal = ({ user, onClose }) => {
                         throw new Error("Authentication token missing. Cannot fetch manager data.");
                     }
                     
-                    const response = await Api.get(`/manager/${user.userId}`, {
+                    const response = await Api.get(`/manager/id/${user.userId}`, {
                         headers: {
                             'Authorization': `Bearer ${token}`
                         }
